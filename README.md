@@ -31,7 +31,8 @@ two civilizations, barbarians aside (`civ2-score:unit/defeated/world-peace`). It
 - `conquestBonusFor(player, gameResults, playerWorlds, ruleRegistry?)`: the last civilization standing scores 100 for
   each opponent + 2 × (570 − the turn) + 400; ×5/4 on a large map and ×4/5 on a small one (civ2-rules' `mapSize`).
   With civ2-game-end's respawn rule switched off (no restart of eliminated civilizations), a turn before 251 counts as
-  250. `null` for anyone else. The final score is the better of the two.
+  250. `null` for anyone else. The final score is the better of the two. `ruleRegistry` is the game's own rules, which
+  also say who counts as an opponent (base-game-end's `CountsForConquest`); left out, it is the default game's.
 - `rating(score, level)`: the score × 4, 5, 6, 8, 10 or 13 by level (Chieftain to Deity), / 100: difficulty affects only
   the rating.
 - `title(rating)`: the title it earns, 0 to 23 (`TITLES`): the largest i − 1 with i² / 3 at most the rating. The names
@@ -39,7 +40,7 @@ two civilizations, barbarians aside (`civ2-score:unit/defeated/world-peace`). It
 
 ## Not as the original
 
-- The opponents counted for the conquest bonus are every civilization that has been in the game (base-game-end), so a
-  civilization that came back counts again; the original counts the civilizations the game started with.
+- The opponents counted for the conquest bonus are every civilization that has been in the game and that its rules count
+  (base-game-end), so a civilization that came back counts again; the original counts the civilizations the game started with.
 - The pollution counted in computer players' city radii is read as the score is (every square of the 21), where the
   original counts it during their city processing and resets it each turn.
