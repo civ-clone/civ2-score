@@ -35,7 +35,7 @@
     "@civ-clone/base-city-happiness": "^0.1.0",
     "@civ-clone/base-civilization-barbarian": "^0.1.1",
     "@civ-clone/base-difficulty": "^0.1.0",
-    "@civ-clone/base-game-end": "^0.1.1",
+    "@civ-clone/base-game-end": "^0.1.3",
     "@civ-clone/base-science-advance-future-technology": "^0.1.0",
     "@civ-clone/base-tile-improvement-pollution": "^0.1.0",
     "@civ-clone/civ2-barbarians": "github:civ-clone/civ2-barbarians",
