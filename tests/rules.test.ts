@@ -1,5 +1,6 @@
 import AIClient from '@civ-clone/core-ai-client/AIClient';
 import Barbarian from '@civ-clone/base-civilization-barbarian/Barbarian';
+import CountsForConquest from '@civ-clone/base-game-end/Rules/CountsForConquest';
 import Defeated from '@civ-clone/core-unit/Rules/Defeated';
 import Effect from '@civ-clone/core-rule/Effect';
 import { Game } from '@civ-clone/core-game';
@@ -114,6 +115,16 @@ describe('lib/rating: conquestBonusFor', (): void => {
     // Turn 200 counts as 250 with no restarts: 200 + 640 + 400.
     expect(conquestBonusFor(winner, result('conquest'), worlds, rules)).equal(
       1240
+    );
+
+    // An opponent this game's own rules don't count (civ-clone/web-renderer#2428): 100 + 640 + 400.
+    rules.register(
+      new CountsForConquest(
+        new Effect((player: Player): boolean => player !== other)
+      )
+    );
+    expect(conquestBonusFor(winner, result('conquest'), worlds, rules)).equal(
+      1140
     );
   });
 });
